@@ -82,6 +82,43 @@ def build_search_task(search_query, scope):
         raise ValueError("search_query不可含網址或換行")
 
     # TODO A：
+    # 用途：練習A（App使用同一個函式）；先備：無；0次API。
+
+def build_search_task(search_query, scope):
+    """
+    A：檢查模型提出的參數，回傳搜尋規格；0次API。
+
+    參數：search_query是模型改寫的搜尋關鍵字；scope是模型判斷的Python、Streamlit或不在範圍。
+    回傳：{"query": 關鍵字, "allowed_domains": 官方網域list}。
+    可能錯誤：不在範圍或參數不合規格時丟出ValueError，程式就不會進入搜尋。
+    """
+    # 已提供：模型判斷不在範圍就停止；strict Schema只保證格式，關鍵字內容仍要由程式檢查。
+    if scope == "不在範圍":
+        raise ValueError("這題不屬於Python或Streamlit官方文件，本週不搜尋")
+    if scope not in {"Python", "Streamlit"}:
+        raise ValueError("本週只識別Python或Streamlit官方資料")
+    if not isinstance(search_query, str):
+        raise ValueError("search_query須為字串")
+    search_query = search_query.strip()
+    if not 1 <= len(search_query) <= 80:
+        raise ValueError("search_query須為1至80字元")
+    if "://" in search_query or "www." in search_query or "\n" in search_query:
+        raise ValueError("search_query不可包含網址或換行")
+
+    # TODO A:
+    # 1. 建立dict，把Python與Streamlit對應到規格表中的官方網域list（不加https://）。
+    # 2. 回傳只有兩個欄位的dict：query是去掉空白後的search_query，allowed_domains是該範圍的網域list。
+    # 這裡不呼叫API，也不要回傳固定的搜尋答案。
+
+    domain_map = {
+        "Python": ["docs.python.org", "www.python.org"],
+        "Streamlit": ["docs.streamlit.io"]
+    }
+
+    return {
+        "query": search_query,
+        "allowed_domains": domain_map[scope]
+    }
     # 1. 建立dict，把Python與Streamlit對應到規格表中的官方網域list（不加https://）。
     # 2. 回傳只有兩個欄位的dict：query是去掉空白後的search_query，allowed_domains是該範圍的網域list。
     # 這裡不呼叫API，也不要回傳固定的搜尋答案。
