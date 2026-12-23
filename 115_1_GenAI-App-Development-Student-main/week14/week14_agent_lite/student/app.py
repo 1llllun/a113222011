@@ -31,7 +31,11 @@ def stop_reason(search_count, max_searches, tool_name, is_repeat):
 
     # TODO A：依上面的規格，回傳擋下原因代號，或回傳None。
     # 提示：先判斷「這次是搜尋，而且搜尋次數已滿」，再判斷是否重複；上面的型別檢查保留。
-    raise NotImplementedError("請完成TODO A：擋下規則，修改後重跑本格")
+    if tool_name == "search_official" and search_count >= max_searches:
+        return "search_limit"
+    if is_repeat:
+        return "repeated_action"
+    return None
 
 
 def check_a():
